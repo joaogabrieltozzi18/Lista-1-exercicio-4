@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lista 1 Exercício 4</title>
+
+    <style>
+
+        .erro{
+            border: 2px solid red;
+        }
+
+        span{
+            color: red;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<%
+
+    let erroValidacao = {
+
+        nota1: "",
+        nota2: ""
+
+    };
+
+    let msgErro = {
+
+        nota1: "",
+        nota2: ""
+
+    };
+
+    if(erros){
+
+        erros.errors.forEach(function(erro){
+
+            if(erro.path == "nota1"){
+
+                erroValidacao.nota1 = "erro";
+
+                msgErro.nota1 = erro.msg;
+
+            }
+
+            if(erro.path == "nota2"){
+
+                erroValidacao.nota2 = "erro";
+
+                msgErro.nota2 = erro.msg;
+
+            }
+
+        });
+
+    }
+
+%>
+
+<h1>Classificação de Conceito</h1>
+
+<form action="/classificar" method="POST">
+
+    <label for="nota1">
+        Nota 1:
+    </label>
+
+    <br><br>
+
+    <input
+        type="number"
+        name="nota1"
+        id="nota1"
+        step="0.1"
+        value="<%= valores.nota1 %>"
+        class="<%= erroValidacao.nota1 %>"
+    >
+
+    <span><%= msgErro.nota1 %></span>
+
+    <br><br>
+
+    <label for="nota2">
+        Nota 2:
+    </label>
+
+    <br><br>
+
+    <input
+        type="number"
+        name="nota2"
+        id="nota2"
+        step="0.1"
+        value="<%= valores.nota2 %>"
+        class="<%= erroValidacao.nota2 %>"
+    >
+
+    <span><%= msgErro.nota2 %></span>
+
+    <br><br>
+
+    <button type="submit">
+        Calcular Média
+    </button>
+
+</form>
+
+<% if(resultado != null){ %>
+
+    <hr>
+
+    <h2>Resultado</h2>
+
+    <p>
+        <strong>Nota 1:</strong>
+        <%= resultado.nota1 %>
+    </p>
+
+    <p>
+        <strong>Nota 2:</strong>
+        <%= resultado.nota2 %>
+    </p>
+
+    <p>
+        <strong>Média:</strong>
+        <%= resultado.media %>
+    </p>
+
+    <p>
+        <strong>Conceito:</strong>
+        <%= resultado.conceito %>
+    </p>
+
+<% } else { %>
+
+    <hr>
+
+    <h2>Nenhum cálculo realizado.</h2>
+
+<% } %>
+
+</body>
+</html>
